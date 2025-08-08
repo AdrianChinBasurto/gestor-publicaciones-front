@@ -1,0 +1,9 @@
+<p>lista works!</p>
+<h2>Publicaciones</h2>
+    <button (click)="refresh()">Refrescar</button>
+    <div *ngFor="let p of pubs">
+      <b>{{p.titulo}}</b> — {{p.estado}}
+      <button (click)="estado(p.id,'EN_REVISION')">A revisión</button>
+      <button (click)="estado(p.id,'APROBADO')">Aprobado</button>
+      <button (click)="estado(p.id,'PUBLICADO')">Publicar</button>
+    </div>

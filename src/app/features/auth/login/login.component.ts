@@ -1,0 +1,20 @@
+import { Component } from '@angular/core';
+import { AuthService } from '../auth.service';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-login',
+  imports: [],
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.css']
+})
+export class LoginComponent {
+  email=''; password='';
+  constructor(private auth: AuthService, private router: Router) {}
+  submit() {
+    this.auth.login(this.email, this.password).subscribe(res => {
+      this.auth.saveToken(res.accessToken);
+      this.router.navigate(['/publicaciones']);
+    });
+  }
+}
